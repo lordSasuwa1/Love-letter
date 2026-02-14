@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lettres d'Amour</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-petal: #f4e4e8;
+            --deep-rose: #c77b8d;
+            --burgundy: #8b4557;
+            --gold: #d4af37;
+            --cream: #fef9f3;
+            --ink: #3a2a2e;
+            --shadow: rgba(139, 69, 87, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--rose-petal) 100%);
+            min-height: 100vh;
+            color: var(--ink);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(199, 123, 141, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: var(--deep-rose);
+            opacity: 0;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4.5rem;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--burgundy);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px var(--shadow);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--deep-rose);
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .main-content {
+            display: flex;
+            gap: 40px;
+            margin-top: 60px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .auth-section {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px var(--shadow);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--deep-rose), var(--gold));
+        }
+
+        .auth-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--burgundy);
+            margin-bottom: 30px;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--burgundy);
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--rose-petal);
+            border-radius: 10px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+            color: var(--ink);
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--deep-rose);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(199, 123, 141, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 200px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--burgundy), var(--deep-rose));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 8px 20px rgba(139, 69, 87, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(139, 69, 87, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .toggle-auth {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--burgundy);
+        }
+
+        .toggle-auth a {
+            color: var(--deep-rose);
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .toggle-auth a:hover {
+            border-bottom-color: var(--deep-rose);
+        }
+
+        .letters-section {
+            flex: 1.5;
+        }
+
+        .letter-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 40px rgba(139, 69, 87, 0.15);
+            border-left: 5px solid var(--gold);
+            position: relative;
+            transition: all 0.3s ease;
+            animation: slideIn 0.6s ease-out both;
+        }
+
+        .letter-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 20px 50px rgba(139, 69, 87, 0.25);
+        }
+
+        .letter-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 6rem;
+            color: var(--rose-petal);
+            line-height: 1;
+        }
+
+        .letter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-left: 60px;
+        }
+
+        .letter-from {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--burgundy);
+            font-style: italic;
+        }
+
+        .letter-date {
+            font-size: 0.9rem;
+            color: var(--deep-rose);
+        }
+
+        .letter-content {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--ink);
+            padding-left: 60px;
+        }
+
+        .new-letter-btn {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--deep-rose));
+            color: white;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .new-letter-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.6);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(58, 42, 46, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .close-modal {
+            float: right;
+            font-size: 2rem;
+            color: var(--burgundy);
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--deep-rose);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .main-content {
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 3rem;
+            }
+
+            .auth-section {
+                padding: 30px;
+            }
+        }
+
+        .welcome-message {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .welcome-message h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--burgundy);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .logout-btn {
+            width: auto;
+            padding: 12px 30px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, var(--deep-rose), var(--burgundy));
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="hearts"></div>
+
+    <div class="container">
+        <header>
+            <h1>Lettres d'Amour</h1>
+            <p class="subtitle">Écrivez vos sentiments les plus tendres</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Section Authentification -->
+            <div class="auth-section" id="authSection">
+                <!-- Formulaire de connexion -->
+                <div id="loginForm">
+                    <h2>Connexion</h2>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="loginName">Prénom</label>
+                            <input type="text" id="loginName" required placeholder="Votre prénom">
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Mot de passe</label>
+                            <input type="password" id="loginPassword" required placeholder="••••••••">
+                        </div>
+                        <button type="submit">Se connecter</button>
+                    </form>
+                    <p class="toggle-auth">
+                        Pas encore de compte ? 
+                        <a onclick="toggleAuth()">Créer un compte</a>
+                    </p>
+                </div>
+
+                <!-- Formulaire d'inscription -->
+                <div id="registerForm" class="hidden">
+                    <h2>Inscription</h2>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label for="registerName">Prénom</label>
+                            <input type="text" id="registerName" required placeholder="Votre prénom">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Mot de passe</label>
+                            <input type="password" id="registerPassword" required placeholder="••••••••">
+                        </div>
+                        <button type="submit">Créer mon compte</button>
+                    </form>
+                    <p class="toggle-auth">
+                        Déjà un compte ? 
+                        <a onclick="toggleAuth()">Se connecter</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Section Lettres -->
+            <div class="letters-section" id="lettersSection">
+                <div id="lettersContainer">
+                    <!-- Les lettres seront affichées ici -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bouton nouvelle lettre -->
+    <button class="new-letter-btn hidden" id="newLetterBtn" onclick="openLetterModal()">
+        +
+    </button>
+
+    <!-- Modal nouvelle lettre -->
+    <div class="modal" id="letterModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeLetterModal()">&times;</span>
+            <h2 style="font-family: 'Cormorant Garamond', serif; color: var(--burgundy); font-style: italic; margin-bottom: 30px;">
+                Nouvelle lettre d'amour
+            </h2>
+            <form onsubmit="handleNewLetter(event)">
+                <div class="form-group">
+                    <label for="letterRecipient">À qui adressez-vous cette lettre ?</label>
+                    <input type="text" id="letterRecipient" required placeholder="Mon amour...">
+                </div>
+                <div class="form-group">
+                    <label for="letterContent">Votre message</label>
+                    <textarea id="letterContent" required placeholder="Écrivez votre lettre d'amour..."></textarea>
+                </div>
+                <button type="submit">Envoyer ma lettre</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Données simulées (en production, utilisez une vraie base de données)
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        let letters = JSON.parse(localStorage.getItem('letters')) || [];
+        let currentUser = null;
+
+        // Initialiser les comptes prédéfinis
+        function initializeUsers() {
+            const storedUsers = JSON.parse(localStorage.getItem('users')) || [];
+            
+            // Comptes prédéfinis
+            const predefinedUsers = [
+                { id: 1, name: 'Melissa', password: 'Sasuwa7' },
+                { id: 2, name: 'Anaïs', password: 'Sasuwa7' }
+            ];
+
+            // Vérifier si les comptes existent déjà
+            predefinedUsers.forEach(predefinedUser => {
+                const exists = storedUsers.find(u => u.name.toLowerCase() === predefinedUser.name.toLowerCase());
+                if (!exists) {
+                    storedUsers.push(predefinedUser);
+                }
+            });
+
+            users = storedUsers;
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+
+        // Créer des cœurs flottants
+        function createFloatingHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '♥';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 5 + 's';
+                    heart.style.animationDuration = (10 + Math.random() * 10) + 's';
+                    heartsContainer.appendChild(heart);
+                }, i * 500);
+            }
+        }
+
+        // Basculer entre connexion et inscription
+        function toggleAuth() {
+            document.getElementById('loginForm').classList.toggle('hidden');
+            document.getElementById('registerForm').classList.toggle('hidden');
+        }
+
+        // Gérer l'inscription
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const password = document.getElementById('registerPassword').value;
+
+            if (users.find(u => u.name.toLowerCase() === name.toLowerCase())) {
+                alert('Ce prénom est déjà utilisé !');
+                return;
+            }
+
+            const user = { name, password, id: Date.now() };
+            users.push(user);
+            localStorage.setItem('users', JSON.stringify(users));
+
+            alert('Compte créé avec succès ! Vous pouvez maintenant vous connecter.');
+            toggleAuth();
+            document.getElementById('registerForm').reset();
+        }
+
+        // Gérer la connexion
+        function handleLogin(e) {
+            e.preventDefault();
+            const name = document.getElementById('loginName').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const user = users.find(u => u.name.toLowerCase() === name.toLowerCase() && u.password === password);
+
+            if (user) {
+                currentUser = user;
+                showLettersSection();
+                loadLetters();
+            } else {
+                alert('Prénom ou mot de passe incorrect !');
+            }
+        }
+
+        // Afficher la section lettres
+        function showLettersSection() {
+            document.getElementById('authSection').innerHTML = `
+                <div class="welcome-message">
+                    <h3>Bienvenue, ${currentUser.name} ♥</h3>
+                    <p>Vos lettres d'amour vous attendent...</p>
+                    <button class="logout-btn" onclick="logout()">Déconnexion</button>
+                </div>
+            `;
+            document.getElementById('newLetterBtn').classList.remove('hidden');
+        }
+
+        // Déconnexion
+        function logout() {
+            currentUser = null;
+            location.reload();
+        }
+
+        // Charger les lettres
+        function loadLetters() {
+            const userLetters = letters.filter(l => l.userId === currentUser.id);
+            const container = document.getElementById('lettersContainer');
+
+            if (userLetters.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 60px 20px; color: var(--burgundy);">
+                        <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-style: italic;">
+                            Vous n'avez pas encore écrit de lettre d'amour...<br>
+                            Cliquez sur le bouton + pour commencer !
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = userLetters.map((letter, index) => `
+                <div class="letter-card" style="animation-delay: ${index * 0.1}s">
+                    <div class="letter-header">
+                        <div class="letter-from">Pour ${letter.recipient}</div>
+                        <div class="letter-date">${letter.date}</div>
+                    </div>
+                    <div class="letter-content">
+                        ${letter.content}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Ouvrir le modal de nouvelle lettre
+        function openLetterModal() {
+            document.getElementById('letterModal').classList.add('active');
+        }
+
+        // Fermer le modal
+        function closeLetterModal() {
+            document.getElementById('letterModal').classList.remove('active');
+            document.querySelector('#letterModal form').reset();
+        }
+
+        // Créer une nouvelle lettre
+        function handleNewLetter(e) {
+            e.preventDefault();
+            const recipient = document.getElementById('letterRecipient').value;
+            const content = document.getElementById('letterContent').value;
+
+            const letter = {
+                id: Date.now(),
+                userId: currentUser.id,
+                recipient,
+                content,
+                date: new Date().toLocaleDateString('fr-FR', { 
+                    day: 'numeric', 
+                    month: 'long', 
+                    year: 'numeric' 
+                })
+            };
+
+            letters.push(letter);
+            localStorage.setItem('letters', JSON.stringify(letters));
+
+            closeLetterModal();
+            loadLetters();
+        }
+
+        // Initialisation
+        initializeUsers();
+        createFloatingHearts();
+    </script>
+</body>
+</html>
